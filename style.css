@@ -1,0 +1,84 @@
+/* Atur font dan background */
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  text-align: center;
+  background: url('wood-texture.jpg') no-repeat center center fixed;
+  background-size: cover;
+  margin: 0;
+  padding: 0;
+}
+
+/* Overlay hijau transparan agar teks tetap jelas */
+body::before {
+  content: "";
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(20, 112, 20, 0.4); /* hijau daun transparan */
+  z-index: -1;
+}
+
+/* Judul */
+h1 {
+  color: #ffffff;
+  margin-top: 20px;
+  font-size: 2.5em;
+  text-shadow: 2px 2px 6px rgba(0,0,0,0.5);
+}
+
+/* Video kamera */
+video {
+  width: 320px;
+  border: 4px solid #2ecc71; /* hijau segar */
+  border-radius: 12px;
+  margin: 20px auto;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  display: block;
+}
+
+/* Hasil deteksi */
+#result {
+  font-size: 22px;
+  font-weight: bold;
+  color: #2c3e50;
+  background: rgba(255,255,255,0.9);
+  padding: 12px 20px;
+  border-radius: 8px;
+  display: inline-block;
+  margin-top: 15px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  transition: all 0.3s ease-in-out;
+}
+
+/* Tambahan efek hover */
+video:hover {
+  transform: scale(1.05);
+  transition: transform 0.3s ease-in-out;
+}
+
+/* Video kamera */
+video {
+  width: 100%;
+  max-width: 480px;   /* batas maksimal di laptop */
+  border: 4px solid #2ecc71;
+  border-radius: 12px;
+  margin: 20px auto;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.4);
+  display: block;
+}
+
+/* Kanvas kamera */
+canvas {
+  width: 100%;
+  max-width: 480px;   /* sama dengan video agar konsisten */
+  height: auto;       /* biar proporsional */
+  border-radius: 12px;
+  margin: 0 auto;
+  display: block;
+}
+
+/* Media query untuk layar kecil (HP/tablet) */
+@media (max-width: 600px) {
+  video, canvas {
+    max-width: 90%;   /* lebih kecil agar muat di layar HP */
+  }
+}
